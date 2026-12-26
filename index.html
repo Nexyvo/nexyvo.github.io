@@ -3,43 +3,85 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A Windows desktop application for preparing creator projects and reviewing performance from accounts you authorize.">
+  <meta name="description" content="Nexyvo AI is a local Windows desktop application for creator projects, Lofi production and authorized read-only account analytics.">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
-  <title>Nexyvo AI | Nexyvo AI</title>
-  <style>:root{color-scheme:dark;--bg:#11151e;--panel:#1b2230;--border:#343e51;--text:#eff1f8;--muted:#c0c8d8;--accent:#d1beff}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:1rem/1.65 system-ui,sans-serif}a{color:var(--accent);text-underline-offset:.2em}a:focus-visible{outline:2px solid #fff;outline-offset:4px}header,.wrap,footer{width:min(100% - 2rem,68rem);margin-inline:auto}header{padding-block:1.6rem;border-bottom:1px solid var(--border)}nav ul{display:flex;flex-wrap:wrap;column-gap:1.35rem;row-gap:.45rem;list-style:none;padding:0;margin:.65rem 0 0}.brand{font-weight:750;color:#fff}.hero{padding-block:2rem 1rem}.hero p{max-width:65ch;color:var(--muted);font-size:1.08rem}h1,h2,h3{line-height:1.2}h1{font-size:clamp(2rem,6vw,4rem);margin:.35em 0;letter-spacing:-.04em}h2{font-size:clamp(1.25rem,3vw,1.8rem);margin-top:0}h3{margin-bottom:.4rem}section{margin-block:1rem;padding:clamp(1rem,3vw,1.7rem);background:var(--panel);border:1px solid var(--border);border-radius:.8rem}section>:last-child{margin-bottom:0}p,li,dd{overflow-wrap:anywhere}code{color:#e3d6ff;overflow-wrap:anywhere}dt{font-weight:750;margin-top:1rem}dd{margin:.25rem 0 .4rem}.skip{position:absolute;inset:auto auto auto .6rem;transform:translateY(-150%);padding:.5rem;background:var(--panel)}.skip:focus{transform:translateY(0)}footer{padding-block:1.4rem 2rem;color:var(--muted);border-top:1px solid var(--border);margin-top:2rem}@media print{:root{color-scheme:light;--text:#101010;--bg:white;--panel:white;--accent:#402081;--muted:#444;--border:#aaa}.brand{color:#000}section{break-inside:avoid}}</style>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+  <link rel="icon" type="image/png" href="Logo%20n%C3%A9on%20futuriste%20NEXYVO%20AI.png">
+  <title>Nexyvo AI — Windows creator studio</title>
+  <style>
+    :root{color-scheme:dark;--bg:#11151e;--panel:#1b2230;--border:#343e51;--text:#eff1f8;--muted:#c0c8d8;--accent:#d1beff;--cyan:#83e5ff}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font:1rem/1.65 system-ui,sans-serif}a{color:var(--accent);text-underline-offset:.2em}a:focus-visible,summary:focus-visible{outline:2px solid #fff;outline-offset:4px}header,.wrap,footer{width:min(100% - 2rem,72rem);margin-inline:auto}header{padding-block:1.2rem;border-bottom:1px solid var(--border)}.brand{display:inline-flex;align-items:center;gap:.75rem;text-decoration:none;font-weight:750;color:#fff}.brand img{width:3rem;height:3rem;border-radius:.65rem;display:block}nav ul{display:flex;flex-wrap:wrap;gap:.5rem 1.3rem;list-style:none;padding:0;margin:.8rem 0 0}.hero{display:grid;grid-template-columns:1.6fr 1fr;align-items:center;gap:clamp(1.5rem,5vw,4rem);padding:3.5rem 0}.hero p{max-width:62ch;color:var(--muted);font-size:1.08rem}.hero img{display:block;width:100%;max-width:340px;aspect-ratio:1;object-fit:contain;justify-self:center;border-radius:1.25rem;border:1px solid #433c75;box-shadow:0 12px 50px #080b1766}.eyebrow{color:var(--cyan);font-weight:650;font-size:.92rem}h1,h2,h3{line-height:1.2}h1{font-size:clamp(2.4rem,6vw,4.1rem);margin:.2em 0;letter-spacing:-.04em}h2{font-size:clamp(1.4rem,3vw,2rem);margin-top:0}h3{margin:.4rem 0 .6rem}section{margin-block:1.2rem;padding:clamp(1rem,3vw,2rem);background:var(--panel);border:1px solid var(--border);border-radius:1rem;scroll-margin-top:1rem}section>:last-child{margin-bottom:0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}.tile{background:#151b27;border:1px solid var(--border);border-radius:.7rem;padding:1.2rem}.tile p{margin-bottom:0;color:var(--muted)}.buttons{display:flex;gap:.65rem;flex-wrap:wrap;margin-top:1.5rem}.button{display:inline-block;background:#bfa5ff;color:#17112b;border:1px solid #bfa5ff;border-radius:.55rem;padding:.65rem 1rem;font-weight:700;text-decoration:none}.button.secondary{color:var(--text);background:transparent;border-color:var(--border)}.notice{border-left:3px solid var(--cyan);padding:.25rem 0 .25rem 1rem;color:var(--muted)}.status{color:var(--cyan);font-size:.92rem;font-weight:650}p,li,dd{overflow-wrap:anywhere}dt{font-weight:750;margin-top:1rem}dd{margin:.25rem 0 .4rem;color:var(--muted)}ol{padding-left:1.4rem}li+li{margin-top:.45rem}nav li+li{margin-top:0}details{border-top:1px solid var(--border);padding:.8rem 0}summary{cursor:pointer;font-weight:650}details p{color:var(--muted)}.skip{position:absolute;left:.6rem;transform:translateY(-150%);padding:.5rem;background:var(--panel)}.skip:focus{transform:translateY(0)}footer{padding-block:1.4rem 2rem;color:var(--muted);border-top:1px solid var(--border);margin-top:2rem}footer p{margin:.4rem 0}@media(max-width:670px){.hero,.grid{grid-template-columns:1fr}.hero{padding:2rem 0}.hero img{max-width:230px;grid-row:1}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}@media print{:root{color-scheme:light;--text:#101010;--bg:white;--panel:white;--accent:#402081;--muted:#444;--border:#aaa;--cyan:#164d60}.brand{color:#000}.tile{background:white}section{break-inside:avoid}.button{color:#000;background:white}}
+  </style>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header>
-    <a class="brand" href="index.html">Nexyvo AI</a>
+    <a class="brand" href="index.html"><img src="Logo%20n%C3%A9on%20futuriste%20NEXYVO%20AI.png" alt="" width="48" height="48">Nexyvo AI</a>
     <nav aria-label="Main navigation">
-      <ul><li><a href="index.html" aria-current="page">Home</a></li><li><a href="privacy.html">Privacy Policy</a></li><li><a href="terms.html">Terms of Service</a></li><li><a href="data-deletion.html">Data Deletion</a></li></ul>
+      <ul><li><a href="index.html" aria-current="page">Home</a></li><li><a href="#features">Features</a></li><li><a href="#guide">User guide</a></li><li><a href="#tiktok">TikTok integration</a></li><li><a href="privacy.html">Privacy Policy</a></li><li><a href="terms.html">Terms of Service</a></li><li><a href="data-deletion.html">Data Deletion</a></li></ul>
     </nav>
   </header>
   <main class="wrap" id="main">
     <div class="hero">
-      <h1>Nexyvo AI</h1>
-      <p>A Windows desktop application for preparing creator projects and reviewing performance from accounts you authorize.</p>
+      <div>
+        <p class="eyebrow">Local Windows desktop application</p>
+        <h1>Nexyvo AI</h1>
+        <p>Prepare creator projects on your computer, organize your production assets and review performance from accounts you authorize.</p>
+        <div class="buttons"><a class="button" href="#guide">How to use Nexyvo AI</a><a class="button secondary" href="#tiktok">TikTok integration</a></div>
+        <p class="notice">Nexyvo AI is currently undergoing development and qualification. The website documents the desktop application; it does not host account sign-in or a browser-based studio. Public downloads are not currently offered here.</p>
+      </div>
+      <img src="Logo%20n%C3%A9on%20futuriste%20NEXYVO%20AI.png" alt="Official Nexyvo AI logo" width="340" height="340" fetchpriority="high">
     </div>
-    <section>
-      <h2>Prepare content on your computer</h2>
-      <p>Nexyvo Lofi offers local workflows for preparing music, visuals, video edits, thumbnails and vertical clips. Intelligence Studio reads supported account and performance data. Some production workflows are still being qualified. Publishing remains locked in Nexyvo AI, and creators can publish manually on the platform of their choice.</p>
+    <section id="features">
+      <h2>Creator tools</h2>
+      <div class="grid">
+        <article class="tile"><h3>Nexyvo Lofi</h3><p>Local workflows for preparing music, visuals, video edits, thumbnails and vertical clips. Some workflows remain under qualification.</p></article>
+        <article class="tile"><h3>Intelligence Studio</h3><p>Read supported account and performance data from authorized connections, and consult recorded statistics.</p></article>
+        <article class="tile"><h3>Project organization</h3><p>Review saved local projects and prepared publication assets. Keep track of production and delivery information.</p></article>
+        <article class="tile"><h3>Manual publication</h3><p>Publishing is locked in Nexyvo AI. Creators can manually publish their exported content on the platform of their choice.</p></article>
+      </div>
     </section>
-    <section>
+    <section id="guide">
+      <h2>How to use the desktop application</h2>
+      <ol>
+        <li>Open Nexyvo AI on a Windows computer where it is already installed.</li>
+        <li>Open Lofi Studio to prepare a creator project, review the output and export the files when ready.</li>
+        <li>For account analytics, open Intelligence Studio, then Settings (preferences and accounts).</li>
+        <li>Choose an available read-only connection and authorize only the account and permissions you intend to use.</li>
+        <li>Refresh or read the supported account data and review the result in the application. Publish content manually outside Nexyvo AI.</li>
+      </ol>
+      <p class="notice">The availability of individual workflows and connections depends on qualification and platform approval. Contact the developer for access or an application demonstration.</p>
+    </section>
+    <section id="tiktok">
+      <h2>TikTok integration</h2>
+      <p class="status">Sandbox tested · Production not approved</p>
+      <p>Nexyvo AI requests authorized read-only access to the TikTok account profile, public videos and available statistics for creator analytics. It does not publish to TikTok, send messages or change account settings.</p>
+      <h3>Sandbox test workflow</h3>
+      <ol>
+        <li>On an authorized test installation, open Intelligence Studio and then Settings.</li>
+        <li>Choose the option to read the TikTok Sandbox account.</li>
+        <li>Leave the optional video identifier empty to read the account profile, or provide an authorized video identifier for a supported video lookup.</li>
+        <li>Confirm the read and check the returned account information or status in the application.</li>
+      </ol>
+      <p>Profile, public video and available statistics have been tested in TikTok Sandbox. The latest Production application was not approved; public Production access is not available. This guide describes the existing test workflow, not a live web integration.</p>
+      <details><summary>What permissions are requested?</summary><p>The integration is intended for basic profile identification, additional authorized profile information, available account statistics and public video listing. Actual permissions depend on TikTok authorization and approved scopes.</p></details>
+      <details><summary>How can I revoke access or delete stored data?</summary><p>Follow the <a href="data-deletion.html">Data Deletion instructions</a> and consult the <a href="privacy.html">Privacy Policy</a>.</p></details>
+      <p>For application review, test access or a demonstration, contact <a href="mailto:contact.nexyvo@gmail.com">contact.nexyvo@gmail.com</a>.</p>
+    </section>
+    <section id="connections">
       <h2>Connections and test status</h2>
       <dl>
         <dt>YouTube and YouTube Analytics</dt><dd>Read-only access has been tested with creator channels. An optional, separate authorization allows access to available revenue reports. An empty report does not establish that revenue was zero. Google’s formal OAuth verification is pending.</dd>
-        <dt>TikTok</dt><dd>Profile, public video and available statistics have been tested in TikTok Sandbox. The production integration is under review and is not open to the public.</dd>
-        <dt>Instagram</dt><dd>Read-only access to the authorized professional profile and its media list has been tested through Meta. Instagram insights, comments, direct messages and publishing are under development and disabled in the current connector.</dd>
+        <dt>TikTok</dt><dd>Sandbox read access tested. Production is not approved. See the <a href="#tiktok">TikTok integration guide</a>.</dd>
+        <dt>Instagram</dt><dd>Read-only access to the authorized professional profile and its media list has previously been tested through Meta. The current saved session requires troubleshooting. Instagram insights, comments, direct messages and publishing are under development and disabled in the current connector.</dd>
         <dt>Gmail</dt><dd>A separate connection has been tested for mailbox identification and a message date header. Mail content and attachments are outside this integration. Google’s formal verification is pending.</dd>
       </dl>
     </section>
-    <section>
+    <section id="data">
       <h2>Manage your data</h2>
       <p>You choose which accounts to connect. The desktop application keeps session credentials on the device when you choose to save them. Read the <a href="privacy.html">Privacy Policy</a> for permission and storage details, the <a href="terms.html">Terms of Service</a> for usage rules, and <a href="data-deletion.html">Data Deletion</a> for revocation and erasure instructions.</p>
     </section>
   </main>
-  <footer>Nexyvo · France · <a href="mailto:contact.nexyvo@gmail.com">contact.nexyvo@gmail.com</a></footer>
+  <footer><p>Nexyvo · France · <a href="mailto:contact.nexyvo@gmail.com">contact.nexyvo@gmail.com</a></p><p><a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms of Service</a> · <a href="data-deletion.html">Data Deletion</a></p></footer>
 </body>
 </html>
